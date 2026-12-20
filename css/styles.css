@@ -178,6 +178,38 @@ footer .brand-mark { color: var(--navy); background: var(--white); }
 footer p { color: #9dafc4; font-size: 12px; }
 .back-to-top { font-size: 12px; font-weight: 700; }
 
+.facebook-chat { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: grid; justify-items: end; gap: 12px; }
+.facebook-chat-toggle {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 18px;
+  color: var(--white); background: #1877f2; border: 0; border-radius: 28px;
+  box-shadow: 0 12px 32px rgba(7, 24, 47, 0.24); cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 800;
+}
+.facebook-chat-toggle:hover { background: #0e68df; }
+.chat-bubble-icon {
+  width: 25px; height: 23px; display: grid; place-items: center;
+  color: #1877f2; background: var(--white); border-radius: 50%;
+  font-size: 17px; font-weight: 800; letter-spacing: 1px; line-height: 1;
+}
+.facebook-chat-panel {
+  position: relative; width: min(330px, calc(100vw - 32px)); padding: 25px;
+  background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 18px 55px rgba(7, 24, 47, 0.2);
+}
+.facebook-chat-panel[hidden] { display: none; }
+.chat-close {
+  position: absolute; top: 10px; right: 12px; border: 0; background: transparent;
+  color: var(--gray-500); cursor: pointer; font-size: 24px; line-height: 1;
+}
+.chat-eyebrow { margin: 0 0 7px; color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: 1.4px; }
+.facebook-chat-panel h2 { margin: 0 0 8px; color: var(--navy); font-family: "Space Grotesk", sans-serif; font-size: 22px; }
+.facebook-chat-panel > p:not(.chat-eyebrow) { margin: 0 0 18px; color: var(--gray-700); font-size: 13px; line-height: 1.6; }
+.chat-link {
+  display: flex; align-items: center; justify-content: space-between; padding: 12px 15px;
+  color: var(--white); background: #1877f2; border-radius: 8px; font-size: 13px; font-weight: 800;
+}
+.chat-link:hover { background: #0e68df; }
+
 @media (max-width: 900px) {
   .nav-toggle { display: block; }
   .nav-links {
@@ -232,6 +264,7 @@ footer p { color: #9dafc4; font-size: 12px; }
   .contact-link { grid-template-columns: 70px 1fr; }
   .footer-grid { flex-wrap: wrap; gap: 12px; }
   footer p { order: 3; width: 100%; }
+  .facebook-chat { right: 16px; bottom: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
